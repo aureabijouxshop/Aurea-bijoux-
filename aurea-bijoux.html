@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Auréa Bijoux — Bijoux en acier inoxydable</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#B8975A;--gold-light:#D4B17A;--text:#1a1a1a;--muted:#888;--bg:#FAFAF8;--white:#fff;--border:#E8E4DC;--green:#25D366}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}
+.page{display:none}.page.active{display:block}
+nav{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 2rem;border-bottom:0.5px solid var(--border);background:var(--white);position:sticky;top:0;z-index:100}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;letter-spacing:0.12em;color:var(--text);cursor:pointer}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);cursor:pointer;text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:1.2rem}
+.nav-icon{cursor:pointer;color:var(--muted);font-size:1.3rem;transition:color 0.2s;position:relative}
+.nav-icon:hover{color:var(--gold)}
+.cart-badge{position:absolute;top:-6px;right:-6px;background:var(--gold);color:var(--white);border-radius:50%;width:16px;height:16px;font-size:9px;display:flex;align-items:center;justify-content:center}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:82vh}
+.hero-text{display:flex;flex-direction:column;justify-content:center;padding:4rem 3rem 4rem 2.5rem;gap:1.5rem}
+.hero-label{font-size:0.72rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold)}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:3.8rem;font-weight:300;line-height:1.1}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-desc{font-size:0.9rem;line-height:1.8;color:var(--muted);max-width:340px}
+.btn-primary{display:inline-flex;align-items:center;gap:0.5rem;padding:0.85rem 2rem;background:var(--text);color:var(--white);font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;cursor:pointer;border:none;transition:background 0.2s;font-family:'DM Sans',sans-serif}
+.btn-primary:hover{background:var(--gold)}
+.btn-outline{display:inline-flex;align-items:center;gap:0.5rem;padding:0.85rem 2rem;background:transparent;color:var(--text);font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;cursor:pointer;border:1px solid var(--border);transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.btn-whatsapp{display:inline-flex;align-items:center;gap:0.6rem;padding:0.9rem 1.8rem;background:var(--green);color:var(--white);font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;transition:opacity 0.2s}
+.btn-whatsapp:hover{opacity:0.88}
+.hero-visual{background:#F0EDE6;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-badge{position:absolute;bottom:2rem;right:2rem;background:var(--white);border:0.5px solid var(--border);padding:1rem 1.2rem;font-size:0.72rem;letter-spacing:0.1em}
+.hero-badge strong{display:block;font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:400;color:var(--gold)}
+.strip{display:flex;justify-content:center;gap:3rem;padding:1.2rem 2rem;border-bottom:0.5px solid var(--border);background:var(--white);flex-wrap:wrap}
+.strip-item{display:flex;align-items:center;gap:0.5rem;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
+.section{padding:4rem 2rem}
+.section-header{text-align:center;margin-bottom:2.5rem}
+.section-label{font-size:0.72rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:0.5rem}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:300}
+.filters{display:flex;gap:0.8rem;justify-content:center;margin-bottom:2.5rem;flex-wrap:wrap}
+.filter-btn{padding:0.5rem 1.2rem;border:0.5px solid var(--border);background:transparent;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;color:var(--muted);transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.filter-btn.active,.filter-btn:hover{border-color:var(--gold);color:var(--gold);background:#FBF8F3}
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+@media(max-width:768px){.products-grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-visual{min-height:300px}.hero-title{font-size:2.5rem}}
+@media(max-width:480px){.products-grid{grid-template-columns:1fr}.strip{gap:1rem}}
+.product-card{cursor:pointer}
+.product-img{background:#F0EDE6;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-bottom:1rem;transition:transform 0.2s}
+.product-img:hover{transform:scale(1.01)}
+.product-img:hover .product-overlay{opacity:1}
+.product-overlay{position:absolute;inset:0;background:rgba(26,26,26,0.5);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s;gap:0.8rem;flex-direction:column}
+.product-overlay button{padding:0.6rem 1.2rem;background:var(--white);color:var(--text);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;width:80%}
+.product-overlay button.wa-btn{background:var(--green);color:var(--white)}
+.product-name{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:400;margin-bottom:0.3rem}
+.product-price{font-size:0.85rem;color:var(--gold)}
+.product-mat{font-size:0.72rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-top:0.2rem}
+.tag-new{position:absolute;top:0.8rem;left:0.8rem;background:var(--gold);color:var(--white);font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;padding:0.2rem 0.5rem}
+.product-detail{display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:80vh}
+@media(max-width:768px){.product-detail{grid-template-columns:1fr}.product-detail-info{border-left:none;border-top:0.5px solid var(--border)}}
+.product-detail-img{background:#F0EDE6;display:flex;align-items:center;justify-content:center;padding:3rem}
+.product-detail-info{padding:3.5rem 2.5rem;display:flex;flex-direction:column;gap:1.2rem;border-left:0.5px solid var(--border)}
+.product-detail-cat{font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold)}
+.product-detail-name{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;line-height:1.15}
+.product-detail-price{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;color:var(--gold)}
+.product-detail-desc{font-size:0.88rem;line-height:1.9;color:var(--muted);border-top:0.5px solid var(--border);padding-top:1.2rem}
+.specs{display:flex;flex-direction:column;gap:0.6rem;border-top:0.5px solid var(--border);padding-top:1rem}
+.spec-row{display:flex;justify-content:space-between;font-size:0.8rem}
+.spec-row span:first-child{color:var(--muted);letter-spacing:0.08em;text-transform:uppercase}
+.detail-btns{display:flex;flex-direction:column;gap:0.8rem;margin-top:0.5rem}
+.reviews-section{background:var(--white);padding:4rem 2rem;border-top:0.5px solid var(--border)}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+@media(max-width:768px){.reviews-grid{grid-template-columns:1fr}}
+.review-card{border:0.5px solid var(--border);padding:1.5rem;background:var(--bg)}
+.review-stars{color:var(--gold);font-size:0.9rem;letter-spacing:2px;margin-bottom:0.8rem}
+.review-text{font-size:0.85rem;line-height:1.8;color:var(--muted);font-style:italic;margin-bottom:1rem}
+.review-author{font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase}
+.review-product{font-size:0.72rem;color:var(--gold);margin-top:0.2rem}
+.rating-summary{text-align:center;margin-bottom:2rem}
+.rating-big{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:300}
+.rating-stars{color:var(--gold);font-size:1.1rem;letter-spacing:3px}
+.rating-count{font-size:0.8rem;color:var(--muted);margin-top:0.3rem}
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:200;display:none}
+.cart-overlay.open{display:block}
+.cart-panel{position:fixed;right:0;top:0;bottom:0;width:380px;background:var(--white);z-index:201;padding:2rem;display:none;flex-direction:column;gap:1.5rem;transform:translateX(100%);transition:transform 0.35s ease;overflow-y:auto}
+.cart-panel.open{display:flex;transform:translateX(0)}
+@media(max-width:480px){.cart-panel{width:100%}}
+.cart-header{display:flex;justify-content:space-between;align-items:center}
+.cart-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300}
+.cart-close{cursor:pointer;font-size:1.4rem;color:var(--muted);background:none;border:none}
+.cart-items{flex:1;display:flex;flex-direction:column;gap:1rem}
+.cart-item{display:flex;gap:1rem;padding-bottom:1rem;border-bottom:0.5px solid var(--border)}
+.cart-item-img{width:70px;height:90px;background:#F0EDE6;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cart-item-name{font-family:'Cormorant Garamond',serif;font-size:0.95rem;margin-bottom:0.3rem}
+.cart-item-price{font-size:0.85rem;color:var(--gold)}
+.cart-item-remove{font-size:0.72rem;color:var(--muted);cursor:pointer;text-decoration:underline;display:block;margin-top:0.5rem;background:none;border:none;font-family:'DM Sans',sans-serif;padding:0}
+.cart-total{border-top:1px solid var(--border);padding-top:1rem;display:flex;justify-content:space-between;align-items:center}
+.cart-total-label{font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
+.cart-total-price{font-family:'Cormorant Garamond',serif;font-size:1.3rem}
+.empty-cart{text-align:center;color:var(--muted);font-size:0.9rem;padding:2rem 0}
+.back-btn{display:inline-flex;align-items:center;gap:0.4rem;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);cursor:pointer;margin:1.5rem 2rem;background:none;border:none;font-family:'DM Sans',sans-serif}
+.back-btn:hover{color:var(--gold)}
+footer{background:var(--text);color:#999;padding:3rem 2rem;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem}
+@media(max-width:768px){footer{grid-template-columns:1fr;gap:2rem}}
+.footer-brand p{font-size:0.82rem;line-height:1.8;color:#777;margin-top:0.8rem;max-width:220px}
+.footer-col h4{font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:#ccc;margin-bottom:1rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.5rem}
+.footer-col ul li{font-size:0.82rem;color:#777;cursor:pointer;transition:color 0.2s}
+.footer-col ul li:hover{color:var(--gold)}
+.footer-bottom{background:#111;color:#555;font-size:0.72rem;letter-spacing:0.08em;padding:1rem 2rem;text-align:center;border-top:0.5px solid #222}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="showPage('home')">Auréa <span>Bijoux</span></div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')">Accueil</a></li>
+    <li><a onclick="showPage('shop')">Boutique</a></li>
+    <li><a onclick="showPage('about')">À propos</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-icon" onclick="showPage('shop')" title="Rechercher">🔍</div>
+    <div class="nav-icon" onclick="openCart()" title="Panier" style="position:relative">
+      🛍️
+      <span class="cart-badge" id="cart-count" style="display:none">0</span>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-text">
+      <span class="hero-label">Collection 2025</span>
+      <h1 class="hero-title">L'élégance<br>en <em>acier</em><br>inoxydable</h1>
+      <p class="hero-desc">Des bijoux pensés pour durer. Chaque pièce allie robustesse et raffinement pour sublimer votre quotidien.</p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap">
+        <button class="btn-primary" onclick="showPage('shop')">Découvrir →</button>
+        <button class="btn-outline" onclick="showPage('about')">Notre histoire</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <svg width="280" height="280" viewBox="0 0 300 300" fill="none">
+        <circle cx="150" cy="150" r="110" stroke="#B8975A" stroke-width="1.5" stroke-dasharray="4 6"/>
+        <circle cx="150" cy="150" r="85" stroke="#B8975A" stroke-width="0.5"/>
+        <circle cx="150" cy="150" r="60" fill="#D4B17A" opacity="0.12"/>
+        <ellipse cx="150" cy="150" rx="60" ry="18" stroke="#B8975A" stroke-width="1.5" fill="none"/>
+        <ellipse cx="150" cy="150" rx="60" ry="18" stroke="#B8975A" stroke-width="1.5" fill="none" transform="rotate(45 150 150)"/>
+        <ellipse cx="150" cy="150" rx="60" ry="18" stroke="#B8975A" stroke-width="1.5" fill="none" transform="rotate(90 150 150)"/>
+        <ellipse cx="150" cy="150" rx="60" ry="18" stroke="#B8975A" stroke-width="1.5" fill="none" transform="rotate(135 150 150)"/>
+        <circle cx="150" cy="150" r="8" fill="#B8975A" opacity="0.5"/>
+        <circle cx="150" cy="150" r="4" fill="#B8975A"/>
+        <circle cx="150" cy="90" r="4" fill="#D4B17A"/>
+        <circle cx="150" cy="210" r="4" fill="#D4B17A"/>
+        <circle cx="90" cy="150" r="4" fill="#D4B17A"/>
+        <circle cx="210" cy="150" r="4" fill="#D4B17A"/>
+      </svg>
+      <div class="hero-badge"><strong>Acier 316L</strong>Résistant · Hypoallergénique</div>
+    </div>
+  </div>
+  <div class="strip">
+    <div class="strip-item">🚚 Livraison gratuite dès 500 MAD</div>
+    <div class="strip-item">🛡️ Garantie 2 ans</div>
+    <div class="strip-item">↩️ Retours 30 jours</div>
+    <div class="strip-item">✅ Acier 316L certifié</div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Sélection</span>
+      <h2 class="section-title">Pièces phares</h2>
+    </div>
+    <div class="products-grid" id="home-products"></div>
+    <div style="text-align:center;margin-top:2.5rem">
+      <button class="btn-outline" onclick="showPage('shop')">Voir toute la collection →</button>
+    </div>
+  </div>
+  <div class="reviews-section">
+    <div class="section-header">
+      <span class="section-label">Témoignages</span>
+      <h2 class="section-title">Ce qu'ils disent</h2>
+    </div>
+    <div class="rating-summary">
+      <div class="rating-big">4.9</div>
+      <div class="rating-stars">★★★★★</div>
+      <div class="rating-count">Basé sur 127 avis vérifiés</div>
+    </div>
+    <div class="reviews-grid" id="reviews-grid"></div>
+  </div>
+</div>
+
+<!-- SHOP -->
+<div class="page" id="page-shop">
+  <div style="padding:2.5rem 2rem 1.5rem;border-bottom:0.5px solid var(--border);background:var(--white)">
+    <span class="section-label">Collection</span>
+    <h1 style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300">Tous nos bijoux</h1>
+  </div>
+  <div class="section">
+    <div class="filters" id="filters"></div>
+    <div class="products-grid" id="shop-products"></div>
+  </div>
+</div>
+
+<!-- PRODUCT DETAIL -->
+<div class="page" id="page-product">
+  <button class="back-btn" onclick="showPage('shop')">← Retour boutique</button>
+  <div class="product-detail">
+    <div class="product-detail-img" id="product-detail-img"></div>
+    <div class="product-detail-info" id="product-detail-info"></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="page-about">
+  <div style="padding:3rem 2rem;max-width:680px;margin:0 auto">
+    <span class="section-label">Notre histoire</span>
+    <h1 style="font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;line-height:1.15;margin:0.5rem 0 2rem">Auréa Bijoux,<br><em style="font-style:italic;color:var(--gold)">l'élégance durable</em></h1>
+    <div style="background:var(--white);border:0.5px solid var(--border);padding:2.5rem;display:flex;flex-direction:column;gap:1.2rem">
+      <p style="font-size:0.92rem;line-height:1.9;color:var(--muted)">Née de la passion pour les bijoux minimalistes et durables, Auréa Bijoux propose une collection pensée pour la femme et l'homme d'aujourd'hui.</p>
+      <p style="font-size:0.92rem;line-height:1.9;color:var(--muted)">Nous utilisons exclusivement de l'acier inoxydable 316L, résistant à la corrosion, à la transpiration et au temps.</p>
+      <div style="border-top:0.5px solid var(--border);padding-top:1.2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+        <div><strong style="font-size:0.85rem;display:block;margin-bottom:0.2rem">🌿 Éco-responsable</strong><span style="font-size:0.8rem;color:var(--muted)">Emballages recyclables</span></div>
+        <div><strong style="font-size:0.85rem;display:block;margin-bottom:0.2rem">🛡️ Garanti 2 ans</strong><span style="font-size:0.8rem;color:var(--muted)">Réparation ou remplacement</span></div>
+        <div><strong style="font-size:0.85rem;display:block;margin-bottom:0.2rem">❤️ Fait avec soin</strong><span style="font-size:0.8rem;color:var(--muted)">Inspecté à la main</span></div>
+        <div><strong style="font-size:0.85rem;display:block;margin-bottom:0.2rem">📍 Livraison Maroc</strong><span style="font-size:0.8rem;color:var(--muted)">Partout en 3–5 jours</span></div>
+      </div>
+    </div>
+    <div style="margin-top:2rem;text-align:center">
+      <button class="btn-primary" onclick="showPage('shop')">Découvrir la collection →</button>
+    </div>
+  </div>
+</div>
+
+<!-- CART -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-panel" id="cart-panel">
+  <div class="cart-header">
+    <span class="cart-title">Votre panier</span>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items-list"></div>
+  <div class="cart-total" id="cart-total" style="display:none">
+    <span class="cart-total-label">Total</span>
+    <span class="cart-total-price" id="cart-total-price">0 MAD</span>
+  </div>
+  <button class="btn-whatsapp" id="checkout-btn" style="display:none;width:100%;justify-content:center" onclick="commanderWhatsApp()">
+    📱 Commander via WhatsApp
+  </button>
+</div>
+
+<footer>
+  <div class="footer-brand">
+    <div class="logo" style="color:#fff">Auréa <span>Bijoux</span></div>
+    <p>Des bijoux en acier inoxydable pensés pour durer. Élégance, qualité et style.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Navigation</h4>
+    <ul>
+      <li onclick="showPage('home')">Accueil</li>
+      <li onclick="showPage('shop')">Boutique</li>
+      <li onclick="showPage('about')">À propos</li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Contact</h4>
+    <ul>
+      <li>contact@aureabijoux.ma</li>
+      <li>+212 6 00 00 00 00</li>
+      <li>Casablanca, Maroc</li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">© 2025 Auréa Bijoux — Tous droits réservés</div>
+
+<script>
+// ⚠️ IMPORTANT: Remplace ce numéro par ton vrai numéro WhatsApp
+const WA_NUMBER = "212600000000";
+
+const products = [
+  {id:1,name:"Bague Solstice",price:189,cat:"bagues",mat:"Acier 316L doré",tag:"Nouveau",
+   desc:"Une bague délicate aux lignes épurées. La finition dorée apporte une chaleur subtile qui s'accorde avec tous les styles.",
+   specs:{Matière:"Acier inoxydable 316L",Finition:"Doré PVD",Taille:"Ajustable",Poids:"3.2g"},
+   svg:`<circle cx="100" cy="100" r="55" stroke="#B8975A" stroke-width="3" fill="none"/><circle cx="100" cy="100" r="36" stroke="#D4B17A" stroke-width="1.2" fill="rgba(184,151,90,0.12)"/><circle cx="100" cy="45" r="7" fill="#B8975A"/>`},
+  {id:2,name:"Collier Zéphyr",price:249,cat:"colliers",mat:"Acier 316L argenté",tag:"",
+   desc:"Un collier fin et élégant avec un pendentif géométrique minimaliste. La chaîne délicate s'adapte à toutes les occasions.",
+   specs:{Matière:"Acier inoxydable 316L",Finition:"Argenté poli",Longueur:"45cm + extension 5cm",Poids:"4.8g"},
+   svg:`<line x1="20" y1="100" x2="180" y2="100" stroke="#B8975A" stroke-width="2"/><circle cx="100" cy="100" r="20" fill="none" stroke="#B8975A" stroke-width="2.5"/><circle cx="100" cy="100" r="8" fill="#D4B17A" opacity="0.6"/>`},
+  {id:3,name:"Bracelet Aura",price:159,cat:"bracelets",mat:"Acier 316L bicolore",tag:"Populaire",
+   desc:"Un bracelet jonc au design arqué, alliant acier doré et argenté pour un effet bicolore moderne et raffiné.",
+   specs:{Matière:"Acier inoxydable 316L",Finition:"Bicolore doré/argenté",Diamètre:"60mm",Poids:"12g"},
+   svg:`<path d="M40 130 Q100 40 160 130" stroke="#B8975A" stroke-width="4" fill="none"/><circle cx="40" cy="130" r="8" fill="#B8975A"/><circle cx="160" cy="130" r="8" fill="#D4B17A"/>`},
+  {id:4,name:"Boucles Éclat",price:129,cat:"boucles",mat:"Acier 316L doré",tag:"",
+   desc:"Des boucles d'oreilles créoles légères et polyvalentes. Leur forme ronde parfaite s'adapte à toutes les morphologies.",
+   specs:{Matière:"Acier inoxydable 316L",Finition:"Doré mat",Diamètre:"25mm",Poids:"4g la paire"},
+   svg:`<circle cx="65" cy="100" r="28" stroke="#B8975A" stroke-width="3" fill="none"/><circle cx="135" cy="100" r="28" stroke="#B8975A" stroke-width="3" fill="none"/>`},
+  {id:5,name:"Jonc Infini",price:219,cat:"bracelets",mat:"Acier 316L poli",tag:"Nouveau",
+   desc:"Un bracelet jonc inspiré du symbole de l'infini. Sa forme fluide et sa finition miroir en font une pièce signature.",
+   specs:{Matière:"Acier inoxydable 316L",Finition:"Poli miroir",Taille:"Unique ajustable",Poids:"15g"},
+   svg:`<path d="M30 100 C30 60 80 60 100 100 C120 140 170 140 170 100 C170 60 120 60 100 100 C80 140 30 140 30 100Z" stroke="#B8975A" stroke-width="3" fill="none"/>`},
+  {id:6,name:"Chaîne Rivière",price:299,cat:"colliers",mat:"Acier 316L doré",tag:"",
+   desc:"Un collier chaîne à maillons entrelacés pour un look à la fois discret et affirmé. Le grand classique revisité.",
+   specs:{Matière:"Acier inoxydable 316L",Finition:"Doré PVD",Longueur:"50cm",Poids:"18g"},
+   svg:`<g stroke="#B8975A" stroke-width="2.5" fill="none"><ellipse cx="55" cy="100" rx="22" ry="14" transform="rotate(-30 55 100)"/><ellipse cx="100" cy="100" rx="22" ry="14"/><ellipse cx="145" cy="100" rx="22" ry="14" transform="rotate(30 145 100)"/></g>`}
+];
+
+const reviews = [
+  {text:"Qualité exceptionnelle, le bracelet ne noircit pas du tout même après 3 mois. Très satisfaite !",author:"Salma B.",product:"Bracelet Aura",stars:5},
+  {text:"Livraison rapide à Casa, emballage soigné. La bague est encore plus belle en vrai.",author:"Hamid M.",product:"Bague Solstice",stars:5},
+  {text:"Je commande pour la 3ème fois, toujours au top. Le collier est magnifique et très léger.",author:"Nadia E.",product:"Collier Zéphyr",stars:5},
+  {text:"Hypoallergénique comme promis, ma peau réagit bien. Boucles parfaites pour tous les jours.",author:"Fatima Z.",product:"Boucles Éclat",stars:5},
+  {text:"Le jonc infini est sublime, j'en ai offert un à ma sœur qui a adoré. À recommander.",author:"Kenza A.",product:"Jonc Infini",stars:5},
+  {text:"Service client réactif sur WhatsApp, livraison en 2 jours. Très bonne expérience.",author:"Youssef R.",product:"Chaîne Rivière",stars:4}
+];
+
+const cats = ["Tous","bagues","colliers","bracelets","boucles"];
+let cart = [];
+let currentFilter = "Tous";
+
+function svgIcon(p,size=100){
+  return `<svg width="${size}" height="${size}" viewBox="0 0 200 200" fill="none">${p.svg}</svg>`;
+}
+
+function renderProduct(p,container){
+  const div=document.createElement('div');
+  div.className='product-card';
+  div.innerHTML=`
+    <div class="product-img">
+      ${p.tag?`<span class="tag-new">${p.tag}</span>`:''}
+      ${svgIcon(p)}
+      <div class="product-overlay">
+        <button onclick="event.stopPropagation();addToCart(${p.id})">🛍️ Ajouter au panier</button>
+        <button class="wa-btn" onclick="event.stopPropagation();orderWhatsApp(${p.id})">📱 Commander</button>
+      </div>
+    </div>
+    <div class="product-name">${p.name}</div>
+    <div class="product-price">${p.price} MAD</div>
+    <div class="product-mat">${p.mat}</div>`;
+  div.querySelector('.product-img').addEventListener('click',()=>showProduct(p.id));
+  container.appendChild(div);
+}
+
+function renderHomeProducts(){
+  const hp=document.getElementById('home-products');
+  hp.innerHTML='';
+  products.slice(0,3).forEach(p=>renderProduct(p,hp));
+}
+
+function renderShopProducts(){
+  const sp=document.getElementById('shop-products');
+  sp.innerHTML='';
+  const filtered=currentFilter==='Tous'?products:products.filter(p=>p.cat===currentFilter);
+  filtered.forEach(p=>renderProduct(p,sp));
+}
+
+function renderFilters(){
+  const f=document.getElementById('filters');
+  f.innerHTML='';
+  cats.forEach(c=>{
+    const btn=document.createElement('button');
+    btn.className='filter-btn'+(c===currentFilter?' active':'');
+    btn.textContent=c.charAt(0).toUpperCase()+c.slice(1);
+    btn.onclick=()=>{currentFilter=c;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderShopProducts();};
+    f.appendChild(btn);
+  });
+}
+
+function renderReviews(){
+  const rg=document.getElementById('reviews-grid');
+  rg.innerHTML='';
+  reviews.forEach(r=>{
+    const div=document.createElement('div');
+    div.className='review-card';
+    div.innerHTML=`<div class="review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div><p class="review-text">"${r.text}"</p><div class="review-author">${r.author}</div><div class="review-product">${r.product}</div>`;
+    rg.appendChild(div);
+  });
+}
+
+function showProduct(id){
+  const p=products.find(x=>x.id===id);
+  document.getElementById('product-detail-img').innerHTML=`<svg width="220" height="220" viewBox="0 0 200 200" fill="none">${p.svg}</svg>`;
+  const specs=Object.entries(p.specs).map(([k,v])=>`<div class="spec-row"><span>${k}</span><span>${v}</span></div>`).join('');
+  document.getElementById('product-detail-info').innerHTML=`
+    <span class="product-detail-cat">${p.cat}</span>
+    <h1 class="product-detail-name">${p.name}</h1>
+    <div class="product-detail-price">${p.price} MAD</div>
+    <p class="product-detail-desc">${p.desc}</p>
+    <div class="specs">${specs}</div>
+    <div class="detail-btns">
+      <button class="btn-primary" style="width:100%;justify-content:center" onclick="addToCart(${p.id});openCart()">🛍️ Ajouter au panier</button>
+      <button class="btn-whatsapp" style="width:100%;justify-content:center" onclick="orderWhatsApp(${p.id})">📱 Commander via WhatsApp</button>
+    </div>`;
+  showPage('product');
+}
+
+function orderWhatsApp(id){
+  const p=products.find(x=>x.id===id);
+  const msg=encodeURIComponent(`Bonjour Auréa Bijoux ! Je souhaite commander :\n\n✨ ${p.name}\n💰 ${p.price} MAD\n📦 Matière : ${p.mat}\n\nMerci de me confirmer la disponibilité.`);
+  window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`,'_blank');
+}
+
+function commanderWhatsApp(){
+  if(cart.length===0)return;
+  const items=cart.map(x=>`• ${x.name} × ${x.qty} — ${x.price*x.qty} MAD`).join('\n');
+  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+  const msg=encodeURIComponent(`Bonjour Auréa Bijoux ! Je souhaite commander :\n\n${items}\n\n💰 Total : ${total} MAD\n\nMerci !`);
+  window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`,'_blank');
+}
+
+function addToCart(id){
+  const p=products.find(x=>x.id===id);
+  const ex=cart.find(x=>x.id===id);
+  if(ex){ex.qty++;}else{cart.push({...p,qty:1});}
+  updateCartUI();
+}
+
+function removeFromCart(id){cart=cart.filter(x=>x.id!==id);updateCartUI();renderCartItems();}
+
+function updateCartUI(){
+  const total=cart.reduce((s,x)=>s+x.qty,0);
+  const badge=document.getElementById('cart-count');
+  badge.style.display=total>0?'flex':'none';
+  badge.textContent=total;
+  renderCartItems();
+}
+
+function renderCartItems(){
+  const list=document.getElementById('cart-items-list');
+  const totalEl=document.getElementById('cart-total');
+  const btn=document.getElementById('checkout-btn');
+  list.innerHTML='';
+  if(cart.length===0){
+    list.innerHTML='<p class="empty-cart">Votre panier est vide</p>';
+    totalEl.style.display='none';btn.style.display='none';return;
+  }
+  let sum=0;
+  cart.forEach(item=>{
+    sum+=item.price*item.qty;
+    const div=document.createElement('div');
+    div.className='cart-item';
+    div.innerHTML=`<div class="cart-item-img"><svg width="50" height="60" viewBox="0 0 200 200" fill="none">${item.svg}</svg></div>
+      <div style="flex:1"><div class="cart-item-name">${item.name}</div>
+      <div class="cart-item-price">${item.price} MAD × ${item.qty}</div>
+      <button class="cart-item-remove" onclick="removeFromCart(${item.id})">Supprimer</button></div>`;
+    list.appendChild(div);
+  });
+  totalEl.style.display='flex';btn.style.display='flex';
+  document.getElementById('cart-total-price').textContent=sum+' MAD';
+}
+
+function openCart(){
+  document.getElementById('cart-overlay').classList.add('open');
+  const panel=document.getElementById('cart-panel');
+  panel.style.display='flex';
+  setTimeout(()=>panel.classList.add('open'),10);
+  renderCartItems();
+}
+
+function closeCart(){
+  document.getElementById('cart-overlay').classList.remove('open');
+  const panel=document.getElementById('cart-panel');
+  panel.classList.remove('open');
+  setTimeout(()=>panel.style.display='none',350);
+}
+
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  window.scrollTo(0,0);
+  if(name==='shop'){renderFilters();renderShopProducts();}
+}
+
+renderHomeProducts();
+renderReviews();
+</script>
+</body>
+</html>
